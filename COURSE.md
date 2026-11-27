@@ -76,7 +76,7 @@ queryable tables the agent retrieves from.
 
 ---
 
-## The four layers of this repo
+## The shape of this repo
 
 ```
 # Agents and Lakehouses (repo root)
@@ -89,12 +89,15 @@ queryable tables the agent retrieves from.
 ├── lakehouse/              ← your lakehouse course
 │   └── week-1/  …  week-5/         (week 1 done, rest planned)
 │
+├── resources/                       ← extra curricula / trackers (not part of the phase sequence)
+│
 └── hiver/                 ← the build = the course's project
     ├── weekly-plan.html                   ← course front door (week-by-week schedule, concepts linked)
     ├── ROADMAP.md                    ← the 7-phase plan (this is the course's syllabus)
     ├── problem_statement.md          ← the OpenHiver assignment
+    ├── pyproject.toml  scripts/  .env.example   ← pinned env + one-command entrypoints
     ├── journey/                      ← learning journals (the evidence trail)
-    ├── lakehouse/  agent/  eval/  report/
+    └── lakehouse/  agent/  eval/  report/
 ```
 
 The relationship: **`concepts/` explains *every* small concept a phase needs.** The ROADMAP
@@ -145,14 +148,15 @@ and can show.
 |---|---|---|---|
 | 1 · Python for AI (Python Fundamentals) | `0.python_basics`–`2.number_guessing_game` → Phase 0A | — (basic Python assumed) | number-guessing game + filled `journey/00-start-here.md` |
 | 2 · Talk to models well (Prompt Engineering · LLM Apps with LangChain and Groq) | `3.llm_and_terminology`–`5.tool_calling` → Phases 0A, 3 | 01–08 | Groq app returning clean JSON; runnable tool-calling agent |
-| 3 · Know how models learn (ML Essentials) | *honest gap — see note* → Phases 1, 4 | 14–16, 17–20 *(planned)* | intent taxonomy that survives eval; "good = ?" in `journey/01-problem-framing.md` |
-| 4 · Search by meaning (Vector Databases and Search) | `17.rag_embedding`–`18.rag_as_agent` → Phases 2, 3 | 11, 29 *(planned)* | Gold tables as the retrieval source + embedding/vector-search notes |
+| 3 · Know how models learn (ML Essentials) | *honest gap — see note* → Phases 1, 4 | 14–16 · 17 *(Phase 1)* · 18–20 *(Phase 4)* | intent taxonomy that survives eval; "good = ?" in `journey/01-problem-framing.md` |
+| 4 · Search by meaning (Vector Databases and Search) | `17.rag_embedding`–`18.rag_as_agent` → Phases 2, 3 | 11, 29 *(optional — v0 retrieval is lexical BM25)* | Gold tables as the retrieval source + embedding/vector-search notes |
 | 5 · Answer from your own data (RAG) | `7.simple_rag`, `16.rag_as_agent`–`18.rag_as_agent` → Phase 3 | 12–14 | `agent/graph.py` — grounded drafts that cite historic threads |
-| 6 · Build and ship agents (40 Days of Agentic AI) | `8.async_coding`–`15.personalized_ai`, `18.rag_as_agent` → Phases 3–5 | 07, 08, 15, 16, 21–25, 30 *(planned)* | hardened agent → `eval/run.py` numbers → `report/report.md` |
+| 6 · Build and ship agents (40 Days of Agentic AI) | `8.async_coding`–`15.personalized_ai`, `18.rag_as_agent` → Phases 3–5 | 07, 08, 15, 16, 21–25 *(planned)*, 30 *(optional)* | hardened agent → `eval/run.py` numbers → `report/report.md` |
 
 > **Stage 3 is an honest gap.** GoDisai teaches 23 ML topics there; this repo has no module for
 > them. You only need the decision-relevant slice — honest validation, precision/recall/F1,
-> threshold choice, leakage, drift — and those concepts (17–20) get written when Phase 4 forces
+> threshold choice, leakage, drift. Precision/recall/F1 (17) is written at **Phase 1**, because
+> "good = ?" cannot be defined without it; the rest (18–20, 32) are written when Phase 4 forces
 > the eval harness. Don't go learn all of ML first; the sequencing rule below applies.
 
 The lakehouse course is the other spine, folded into the build instead of taught standalone:
@@ -176,15 +180,17 @@ Full checkboxes live in [`hiver/ROADMAP.md`](hiver/ROADMAP.md).
 | Phase | Quick summary | Modules to study → concepts you'll meet | Artifact you ship |
 |---|---|---|---|
 | 0 | Orientation + two parallel tracks: 0A agentic, 0B lakehouse | **Agentic:** `fork/0.python_basics` → `fork/5.tool_calling` (via `1.data_structures`, `2.number_guessing_game`, `3.llm_and_terminology`, `4.prompt_engineering`)<br>**Lakehouse:** `lakehouse/week-1`<br>**Concepts:** 01–08, 09–11, 26 | filled `journey/00-start-here.md` |
-| 1 | Pick a brand, define intents + "good" | **Agentic:** revisit `fork/4.prompt_engineering` (few-shot/instruction → taxonomy prompts)<br>**Lakehouse:** revisit `lakehouse/week-1` (1% sampling + profiling)<br>**Concepts:** 15, 16 (+ 01–07) | `journey/01-problem-framing.md` |
-| 2 | Real tweets → Bronze → Silver → Gold (label in parallel) | **Agentic:** no new module — apply `fork/4.prompt_engineering` to thread-cleaning prompts<br>**Lakehouse:** `lakehouse/week-2` (Parquet, Iceberg, metadata) + `lakehouse/week-3` (partition transforms)<br>**Concepts:** 09–16, 27, 28 | `lakehouse/` pipeline + `eval/golden.csv` |
-| 3 | Agent v0: classify → retrieve → draft/route + baselines | **Agentic:** `fork/7.simple_rag`, `fork/8.async_coding`, `fork/9.data_validation`, `fork/10.memory_management`, `fork/11.tools-custom`, `fork/16.rag_as_agent` → `fork/18.rag_as_agent`; read the LangGraph gap (module 6) when the phase starts<br>**Lakehouse:** none new — Gold tables are the retrieval source<br>**Concepts:** 07, 08, 12–16, 29, 30 | `agent/graph.py`, baselines |
-| 4 | Golden set + eval harness + judge | **Agentic:** no dedicated fork module yet — GoDisai Stage 6 "RAG Evaluation" / "Agent Evaluation and Observability"; apply `fork/9.data_validation`<br>**Lakehouse:** `lakehouse/week-5` (DQ + lineage)<br>**Concepts:** 14, 16–20 | `eval/run.py` + reproducible numbers |
-| 5 | Harden: guardrails, memory, DAG, streaming | **Agentic:** `fork/12.LCEL`, `fork/13.HIL`, `fork/14.context`, `fork/15.personalized_ai` (+ revisit `fork/10.memory_management`, `fork/11.tools-custom`)<br>**Lakehouse:** `lakehouse/week-3` (streaming), `lakehouse/week-4` (Airflow + Trino)<br>**Concepts:** 21–25 | hardened agent + `journey/05-harden.md` |
+| 1 | Pick a brand, define intents + "good" | **Agentic:** revisit `fork/4.prompt_engineering` (few-shot/instruction → taxonomy prompts)<br>**Lakehouse:** revisit `lakehouse/week-1` (1% sampling + profiling)<br>**Concepts:** 15, 16, 17 (+ 01–07) | `journey/01-problem-framing.md` |
+| 2 | Real tweets → Bronze → Silver → Gold (label in parallel) | **Agentic:** no new module — apply `fork/4.prompt_engineering` to thread-cleaning prompts<br>**Lakehouse:** `lakehouse/week-2` (Parquet, Iceberg, metadata) + `lakehouse/week-3` (partition transforms)<br>**Concepts:** 09–16, 27, 28, 31 | `lakehouse/` pipeline + `eval/golden.csv` |
+| 3 | Agent v0: classify → retrieve → draft/route + baselines | **Agentic:** `fork/7.simple_rag`, `fork/8.async_coding`, `fork/9.data_validation`, `fork/10.memory_management`, `fork/11.tools-custom`, `fork/16.rag_as_agent` → `fork/18.rag_as_agent`; read the local LangGraph primer (`hiver/agent/langgraph-primer.md`) when the phase starts<br>**Lakehouse:** none new — Gold tables are the retrieval source<br>**Concepts:** 07, 08, 12–16, 33 | `agent/graph.py`, baselines |
+| 4 | Golden set + eval harness + judge | **Agentic:** no dedicated fork module yet — GoDisai Stage 6 "RAG Evaluation" / "Agent Evaluation and Observability"; apply `fork/9.data_validation`<br>**Lakehouse:** `lakehouse/week-5` (DQ + lineage)<br>**Concepts:** 14, 16–20, 32 | `eval/run.py` + reproducible numbers |
+| 5 | Harden: guardrails, memory, DAG, streaming | **Agentic:** `fork/12.LCEL`, `fork/13.HIL`, `fork/14.context`, `fork/15.personalized_ai` (+ revisit `fork/10.memory_management`, `fork/11.tools-custom`)<br>**Lakehouse:** `lakehouse/week-3` (streaming), `lakehouse/week-4` (Airflow + Trino)<br>**Concepts:** 21–25 (+ 29 optional) | hardened agent + `journey/05-harden.md` |
 | 6 | Report + publish | **Agentic:** no new module — synthesis of Stage 6<br>**Lakehouse:** none new<br>**Concepts:** — | `report/report.md` + public repo |
 
 > Concepts marked *(planned)* are written when the project reaches that phase — the course
-> grows with the build, so nothing goes stale. See the index in `concepts/README.md` for status.
+> grows with the build, so nothing goes stale. Concept 26 (containers) is already written
+> because Phase 0 needs it; 17 (precision/recall/F1) moved to Phase 1 because "good = ?"
+> cannot be defined without it. See the index in `concepts/README.md` for status.
 
 ## T-shaped learning — the sequencing rule
 
@@ -211,12 +217,19 @@ advanced tooling early — everything is a dead end until the project asks for i
 
 ## Status (honest, current)
 
-- **Course shell:** this file + the `concepts/` layer.
-- **40-day Agentic AI course (GoDisai Stage 6):** days -3 → 11 done (basics → custom tools);
-   modules 12–18 (LCEL, HIL, RAG) synced, resting on the roadmap. See `PROGRESS.md`.
+**Status ownership — one owner per item:** `hiver/ROADMAP.md` owns the build checkboxes,
+`concepts/README.md` owns concept status, and each `lakehouse/week-N/README.md` owns its week.
+`PROGRESS.md` is a mirror; if it disagrees, the owner wins. This file and
+`hiver/weekly-plan.html` carry **no status** — they are orientation and schedule only.
+
+- **Course shell:** this file + the `concepts/` layer (01–16 and 26 written; 17–25 and 27–33
+  planned, written when their phase starts).
+- **40-day Agentic AI course:** modules 0–11 synced. Module 6 (LangGraph) is the one planned
+  gap and is taught locally in `hiver/agent/langgraph-primer.md`. See `PROGRESS.md`.
 - **Lakehouse course:** week 1 done (synthetic); weeks 2–5 are completed *inside* the Hiver
   build (this is the point).
-- **The build:** Phase 0 exit items pending (journey templates empty). See `hiver/ROADMAP.md`.
+- **The build:** Phase 0 exit items pending — `journey/00-start-here.md` is still blank.
+  See `hiver/ROADMAP.md`, the only authoritative build-status file.
 
 Corrections, wrong guesses, and preferences are logged in `hiver/journey/learning-log.md`
 the moment they surface — the assistant reads that file first every session.

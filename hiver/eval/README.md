@@ -14,6 +14,7 @@
 | `judge.py` | LLM-as-judge: 1–5 rubric on `groundedness, tone-match, actionability, no-hallucination`. Uses a DIFFERENT model than the drafter (avoids correlated agreement) — model id stated at top of file. |
 | `agreement.md` | Human re-scores 30–50 judge outputs → Cohen's κ or % agreement |
 | `sampling.md` | Short note: how you sampled + labelled (required by Hiver §3.2) |
+| `stability.md` | 30 golden rows re-labelled blind two weeks later → self-agreement (is your own truth reproducible?) |
 
 ## Metrics
 - Intent: accuracy / F1
@@ -30,11 +31,13 @@ eval/
 ├── run.py             ← reproduce headline numbers
 ├── judge.py           ← reply-quality rubric
 ├── agreement.md       ← judge-vs-human evidence
+├── stability.md       ← label self-agreement (blind re-label)
 └── sampling.md        ← sampling + labelling note
 ```
 
 ## Exit criteria (Phase 4)
 - [ ] `golden.csv` ≥150 rows, stratified, with sampling note
+- [ ] Judge agreement (κ) + label stability (blind re-label of 30 rows) reported
 - [ ] `run.py` reproduces headline numbers in <15 min from clean clone
 - [ ] Journey log `journey/04-evaluation.md` + draft of mandatory "what's misleading about my headline number" section
 

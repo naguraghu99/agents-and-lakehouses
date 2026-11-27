@@ -20,14 +20,16 @@
 ```
 agent/
 ├── README.md          ← you are here
+├── langgraph-primer.md ← the module-6 gap, taught locally (read before graph.py)
 ├── graph.py           ← LangGraph: 3 nodes + edge logic
-├── tools.py           ← search_historic_resolutions (golden-holdout filtered), escalate (+ PII redaction in Phase 5)
+├── tools.py           ← search_historic_resolutions (BM25 over Gold, golden-holdout filtered), escalate (+ PII redaction in Phase 5)
 ├── prompts/           ← classifier, drafter, router, judge prompts (reuse techniques from 40_day_of_agentic_ai/4.prompt_engineering/)
 └── run.py             ← run all 3 systems over gold/eval_pool, log accuracy + cost/latency + retrieval hit-rate
 ```
 
 ## Stack
-- Groq (`openai/gpt-oss-120b`) + LangChain `@tool` / `bind_tools` + LangGraph (see `40_day_of_agentic_ai/5.tool_calling/tool_calling.py`).
+- Groq (`openai/gpt-oss-120b`) + LangChain `@tool` / `bind_tools` + LangGraph (see `40_day_of_agentic_ai/5.tool_calling/tool_calling.py` and the local `langgraph-primer.md`).
+- **Retrieval:** v0 is lexical **BM25/TF-IDF** (`rank-bm25`) over Gold `threads` — deterministic, no embedding model, repro stays under 15 min. Embeddings are an optional Phase 5 upgrade (decision #9).
 - Phase 5 additions (not yet): thread-state memory, guardrails (PII/tone/refusal), tracing, cost control.
 
 ## Exit criteria (Phase 3)

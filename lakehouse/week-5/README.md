@@ -19,6 +19,11 @@
 - Week 2 done (you have a Gold layer to assert against).
 - Hiver Phase 4 context: lineage connects silver version → golden label → score.
 
+## Where this lands
+
+**Hiver Phase 4** (`hiver/ROADMAP.md`) — DQ checks + lineage are the lakehouse half of the eval
+harness; the evidence goes into `journey/04-evaluation.md`.
+
 ## Expected artifact
 
 - DQ assertions on Gold (nulls, dupes, referential integrity) wired as a step in the pipeline,

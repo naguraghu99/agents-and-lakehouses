@@ -82,7 +82,8 @@
   <b>T-shaped learning.</b> You never "finish" one subject before starting the other — Phase&#8209;0
   gives you a shallow, provable slice of <i>both</i> (tool calling + a medallion pipeline), then the
   Hiver build integrates them and supplies depth on demand. Lakehouse weeks 2–5 happen <i>inside</i>
-  Hiver phases 2–5; LangGraph (agentic module 6) is learned <i>inside</i> phase 3. Concepts are
+  Hiver phases 2–5; LangGraph is learned <i>inside</i> phase 3 via the local primer
+  <a href="agent/langgraph-primer.md"><code>agent/langgraph-primer.md</code></a>. Concepts are
   read at the moment their phase uses them (never before — that's the course rule), so concept files
   marked <i>planned</i> are linked to the index: they get written when the phase starts.
 </p>
@@ -105,37 +106,70 @@
 <h2>Fast track (if 3–4 weeks / more hours are available)</h2>
 <p>
   Skip Phase 5, tighten Phase 2 (silver-first, minimal gold), and overlap labelling with the agent.
-  The ROADMAP's fast path is <b>Phases 1 → 2 → 3 → 4 → 6</b> — the full 10-week plan below is the
-  recommended <b>full-mastery</b> route.
+  The fast path is <b>Phase 0 → 1 → 2 → 3 → 4 → 6</b> (~45 h). Its calendar is: <b>W1</b> Phase 0
+  exit, <b>W2</b> framing + Bronze, <b>W3</b> Silver + eval_pool, <b>W4</b> Gold + baselines,
+  <b>W5</b> agent v0, <b>W6</b> labelling + harness, <b>W7</b> report + publish. The full 10-week
+  plan below is the recommended <b>full-mastery</b> route.
 </p>
 
-<h2>Week-by-week (1 hour/day ~ 10 weeks)</h2>
+<h2>Week-by-week (1 hour/day ≈ 10 weeks)</h2>
+<p class="note"><b>Schedule only — no status here.</b> Week 1 is split into 1a (agentic exit) and
+1b (lakehouse exit + framing kickoff) so it fits ~7 hours. Build checkboxes live in
+<a href="ROADMAP.md">ROADMAP.md</a>.</p>
 
 <div class="cards">
 
-  <!-- ============ WEEK 1 ============ -->
+  <!-- ============ WEEK 1a ============ -->
   <section class="week">
-    <div class="top"><h3>Week 1 — Phase 0 exit + Phase 1 kickoff</h3><span class="pill w">Goal: prove the two foundations</span></div>
+    <div class="top"><h3>Week 1a — Phase 0A exit (days 1–3)</h3><span class="pill w">Goal: prove the agentic foundation</span></div>
     <div class="grid3">
-      <div class="span"><h4>Agentic AI (tracks 0A)</h4>
+      <div class="span"><h4>Agentic AI (track 0A)</h4>
         <ul>
-          <li>Re-run your tool-calling loop: <code>40_day_of_agentic_ai/5.tool_calling/tool_calling_homework.py</code> (local course addition)</li>
+          <li>Re-run your tool-calling loop: <code>40_day_of_agentic_ai/5.tool_calling/tool_calling.py</code> (canonical path — ignore older <code>tool_calling_homework.py</code> references)</li>
           <li>Explain the <code>bind_tools → tool_calls → execute → re-invoke</code> loop in your own words (the Phase-0A exit item)</li>
           <li>If flaky, review <code>5.tool_calling/details.md</code> + <code>agentic_loop.md</code></li>
         </ul>
       </div>
+      <div class="span"><h4>Concepts</h4>
+        <ul>
+          <li><a href="../concepts/01-what-is-an-llm.md">01–06</a> (model → reasoning frameworks)</li>
+          <li><a href="../concepts/07-agent-loop.md">07 agent loop</a> + <a href="../concepts/08-tool-calling.md">08 tool calling</a></li>
+          <li>Write the 0A half of <code>journey/00-start-here.md</code> (temp 0 vs 1.0)</li>
+        </ul>
+      </div>
+      <div class="span"><h4>Setup</h4>
+        <ul>
+          <li><code>./scripts/setup.sh</code> in <code>hiver/</code> (creates the venv from <code>pyproject.toml</code>)</li>
+          <li><code>cp .env.example .env</code> and add <code>GROQ_API_KEY</code></li>
+          <li>Clone the fork beside this repo: <code>../40_day_of_agentic_ai</code></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WEEK 1b ============ -->
+  <section class="week">
+    <div class="top"><h3>Week 1b — Phase 0B exit + Phase 1 kickoff (days 4–7)</h3><span class="pill w">Goal: prove the lakehouse foundation, then frame</span></div>
+    <div class="grid3">
       <div class="span"><h4>Lakehouse (track 0B)</h4>
         <ul>
-          <li><code>podman-compose up -d</code> in <code>lakehouse/</code></li>
+          <li><code>./scripts/up.sh</code> in <code>hiver/</code> (or <code>podman-compose up -d</code> in <code>lakehouse/</code>)</li>
           <li>Re-run <code>lakehouse/week-1/bronze_silver_gold.py</code>; screenshot the RustFS buckets</li>
           <li>Answer "why is Bronze append-only?" (Phase-0B exit item)</li>
         </ul>
       </div>
       <div class="span"><h4>The build + concepts</h4>
         <ul>
-          <li>Fill <code>journey/00-start-here.md</code> (gates Phase 1): temp 0 vs 1.0 AND Bronze vs Gold — and how a tool-calling agent would retrieve from a Gold table</li>
+          <li>Finish <code>journey/00-start-here.md</code> (gates Phase 1): Bronze vs Gold — and how a tool-calling agent would retrieve from a Gold table</li>
+          <li><a href="../concepts/09-medallion-architecture.md">09–11</a> + <a href="../concepts/26-containers.md">26 containers</a> (now written)</li>
           <li>Download the data — Kaggle <code>twcs.csv</code> (~3M rows), keep it outside the repo</li>
-          <li>Concepts: read before/while working — see Phase 0 card below</li>
+        </ul>
+      </div>
+      <div class="span"><h4>Phase 1 kickoff (if 00 is green)</h4>
+        <ul>
+          <li>Profile the 1% sample; shortlist a brand</li>
+          <li>Draft the v0 intent set (6–9)</li>
+          <li>Start <code>journey/01-problem-framing.md</code> — finished in Week 2</li>
         </ul>
       </div>
     </div>
@@ -189,7 +223,8 @@
         <ul>
           <li><code>journey/02-lakehouse-ingest.md</code> draft: row counts bronze→silver→gold, % dropped + why, partition choice</li>
           <li><b>Export <code>eval_pool</code> AS SOON AS Silver stabilizes</b> — labelling is the long pole, parallel with Phase 3</li>
-          <li>Concepts: Phase 2 card below</li>
+          <li><b>Start labelling now:</b> ~40 rows this week (~3 min/row) → <code>eval/golden.csv</code></li>
+          <li>Concepts: Phase 2 card below (incl. thread reconstruction, 31)</li>
         </ul>
       </div>
     </div>
@@ -201,7 +236,7 @@
     <div class="grid3">
       <div class="span"><h4>Agentic AI</h4>
         <ul>
-          <li>Read <b>module 6 (LangGraph)</b> — the planned gap; read when the phase starts</li>
+          <li>Read the <b>local LangGraph primer</b> <a href="agent/langgraph-primer.md"><code>agent/langgraph-primer.md</code></a> — the fork's module 6 does not exist; this replaces it</li>
           <li>Refresh module 4 prompting (few-shot, instruction-based) + module 5 tool calling + module 7 (simple RAG)</li>
           <li>New in the 2026&#8209;10 sync: module 10 <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/tree/main/10.memory_management">memory</a> (checkpointer vs store) + module 11 <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/tree/main/11.tools-custom">custom/DB tools</a> — both are Phase 3 material</li>
         </ul>
@@ -216,6 +251,7 @@
         <ul>
           <li>Baseline A (trivial): regex/keyword classifier + template reply + always-escalate router</li>
           <li>Baseline B (simple): zero-shot Groq classifier + prompt-only drafter (no retrieval)</li>
+          <li><b>Continue labelling:</b> ~40 rows (≈80 total)</li>
           <li>Concepts: Phases 3 card below</li>
         </ul>
       </div>
@@ -229,8 +265,9 @@
       <div class="span"><h4>Agentic AI</h4>
         <ul>
           <li>Build the 3-node graph: <b>classify → retrieve → draft + route</b></li>
-          <li>Tools: <code>search_historic_resolutions(thread)</code> (over Gold) + <code>escalate(reason)</code></li>
+          <li>Tools: <code>search_historic_resolutions(thread)</code> (lexical <b>BM25 over Gold</b> — decision #9; no embedding model needed) + <code>escalate(reason)</code></li>
           <li>Prompts reuse module-4 techniques; temp 0; few-shot + instruction-based</li>
+          <li><b>Continue labelling:</b> ~40 rows (≈120 total)</li>
         </ul>
       </div>
       <div class="span"><h4>Lakehouse</h4>
@@ -256,7 +293,7 @@
       <div class="span"><h4>Agentic AI</h4>
         <ul>
           <li>Tune/troubleshoot Agent v0 on leftover failures; cost &amp; latency pass</li>
-          <li>Read eval concepts (17–20, written when Phase 4 starts): precision/recall/F1, LLM-as-judge, BLEU/ROUGE, Cohen's κ</li>
+          <li>Read eval concepts (18–20, written when Phase 4 starts): LLM-as-judge, BLEU/ROUGE, Cohen's κ. Concept 17 (precision/recall/F1) was already read in Phase 1.</li>
         </ul>
       </div>
       <div class="span"><h4>Lakehouse</h4>
@@ -266,8 +303,8 @@
       </div>
       <div class="span"><h4>The build + concepts</h4>
         <ul>
-          <li><b>Hand-label 150–250 rows</b> from <code>gold/eval_pool</code>, stratified by intent + confidence: <code>text, true_intent, good_reply_traits, should_escalate, notes</code> → <code>eval/golden.csv</code></li>
-          <li>Labelling is the long pole — keep going every spare hour this week and next</li>
+          <li><b>Continue labelling to 150–250</b> from <code>gold/eval_pool</code>, stratified by intent + confidence: <code>text, true_intent, good_reply_traits, should_escalate, notes</code> → <code>eval/golden.csv</code></li>
+          <li>Cadence is fixed: ~40/week from Week 3 through Week 7. This week is the push to finish the set.</li>
         </ul>
       </div>
     </div>
@@ -281,6 +318,7 @@
         <ul>
           <li>LLM-as-judge rubric (groundedness, tone-match, actionability, no-hallucination) with a <b>DIFFERENT model/prompt/temperature</b> than the drafter</li>
           <li>Failure taxonomy; re-score 30–50 judge outputs → report Cohen's κ honestly</li>
+          <li><b>Label stability:</b> re-label 30 golden rows blind, two weeks apart; report self-agreement</li>
         </ul>
       </div>
       <div class="span"><h4>Lakehouse</h4>
@@ -333,7 +371,7 @@
       </div>
       <div class="span"><h4>Lakehouse</h4>
         <ul>
-          <li>Week 4 in practice: <b>Airflow DAG</b> (or <code>make pipeline</code> if Airflow is too heavy): ingest → silver → gold → eval</li>
+          <li>Week 4 in practice: <b>Airflow DAG</b> (or <code>./scripts/pipeline.sh</code> if Airflow is too heavy): ingest → silver → gold → eval</li>
           <li>Trino ad-hoc queries over Iceberg; compaction / snapshot expiry</li>
         </ul>
       </div>
@@ -373,9 +411,10 @@
 </div>
 
 <h2>Per-phase: concepts (with links) + files to run + exit checklist</h2>
-<p>Concept numbering follows first-use order. Files marked <i>planned</i> are written <b>when their
-phase starts</b> (course rule 4) — until then, read the section listed in the
-<a href="../concepts/README.md">concepts index</a>.</p>
+<p>Concept numbering follows teaching order (two deliberate exceptions: <b>08</b> is met in
+Phase 0 before <b>07</b>, and the appendices <b>26–33</b> sit outside the ladder). Files marked
+<i>planned</i> are written <b>when their phase starts</b> (course rule 4) — until then, read the
+section listed in the <a href="../concepts/README.md">concepts index</a>.</p>
 
 <!-- ============ PHASE 0 ============ -->
 <div class="phase">
@@ -383,8 +422,7 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
   <div class="meta"><span class="pill">W1</span><span class="pill w">exit = filled journey/00-start-here.md</span></div>
   <div class="files">
     <b>Agentic:</b> <code>40_day_of_agentic_ai/0.python_basics/</code> …
-    <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/blob/main/5.tool_calling/tool_calling.py"><code>5.tool_calling/tool_calling.py</code></a>
-    (and the course <code>tool_calling_homework.py</code>) ·
+    <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/blob/main/5.tool_calling/tool_calling.py"><code>5.tool_calling/tool_calling.py</code></a> ·
     <b>Lakehouse:</b>
     <a href="../lakehouse/week-1/bronze_silver_gold.py"><code>lakehouse/week-1/bronze_silver_gold.py</code></a>
   </div>
@@ -400,7 +438,7 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
     <li><a href="../concepts/09-medallion-architecture.md">09 Medallion Bronze→Silver→Gold</a></li>
     <li><a href="../concepts/10-append-only-and-partitioning.md">10 Append-only &amp; partitioning</a></li>
     <li><a href="../concepts/11-parquet-and-iceberg.md">11 Parquet &amp; Iceberg</a></li>
-    <li class="planned"><a href="../concepts/README.md">26 Containers (podman/RustFS) — planned</a></li>
+    <li><a href="../concepts/26-containers.md">26 Containers (podman/RustFS)</a></li>
   </ul>
   <ul class="check">
     <li>Re-ran tool-calling; explained the <code>bind_tools</code> loop in own words</li>
@@ -412,7 +450,7 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
 <!-- ============ PHASE 1 ============ -->
 <div class="phase">
   <h3>Phase 1 — Problem framing</h3>
-  <div class="meta"><span class="pill">W1–W2</span><span class="pill">Concepts first: 15, 16</span><span class="pill w">exit = journey/01-problem-framing.md</span></div>
+  <div class="meta"><span class="pill">W1–W2</span><span class="pill">Concepts first: 15, 16, 17</span><span class="pill w">exit = journey/01-problem-framing.md</span></div>
   <div class="files">
     <b>Agentic:</b> intent taxonomy + task decomposition ·
     <b>Lakehouse:</b> pandas profiling of the 1% sample (no full ingest yet)
@@ -424,6 +462,7 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
     <li><a href="../concepts/07-agent-loop.md">07 Agent loop</a></li>
     <li><a href="../concepts/15-baseline-thinking.md">15 Baseline thinking</a></li>
     <li><a href="../concepts/16-golden-set-and-sampling.md">16 Golden set &amp; sampling</a></li>
+    <li class="planned"><a href="../concepts/README.md">17 Precision/recall/F1 — planned (needed to define "good")</a></li>
   </ul>
   <ul class="check">
     <li>Brand chosen + why (suggestion: AmericanAir / AppleSupport / AmazonHelp)</li>
@@ -446,6 +485,7 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
     <li><a href="../concepts/10-append-only-and-partitioning.md">10 Append-only &amp; partitioning</a></li>
     <li><a href="../concepts/11-parquet-and-iceberg.md">11 Parquet &amp; Iceberg</a></li>
     <li><a href="../concepts/16-golden-set-and-sampling.md">16 Golden set &amp; sampling</a></li>
+    <li class="planned"><a href="../concepts/README.md">31 Thread reconstruction — planned</a></li>
     <li class="planned"><a href="../concepts/README.md">27 Object stores &amp; blob paths — planned</a></li>
     <li class="planned"><a href="../concepts/README.md">28 Spark vs pandas at scale — planned</a></li>
   </ul>
@@ -460,7 +500,7 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
 <!-- ============ PHASE 3 ============ -->
 <div class="phase">
   <h3>Phase 3 — Baselines + Agent v0 (LangGraph)</h3>
-  <div class="meta"><span class="pill">W4–W6</span><span class="pill">Agentic module 6 learned here (planned gap)</span><span class="pill w">exit = journey/03-agent-v0.md</span></div>
+  <div class="meta"><span class="pill">W4–W6</span><span class="pill">LangGraph primer taught locally (module 6 gap)</span><span class="pill w">exit = journey/03-agent-v0.md</span></div>
   <div class="files">
     <b>Agentic:</b>
     <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/tree/main/4.prompt_engineering"><code>4.prompt_engineering/</code></a> ·
@@ -468,6 +508,7 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
     <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/tree/main/7.simple_rag"><code>7.simple_rag/</code></a> ·
     <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/tree/main/10.memory_management"><code>10.memory_management/</code></a> ·
     <a href="https://github.com/naguraghu99/40_day_of_agentic_ai/tree/main/11.tools-custom"><code>11.tools-custom/</code></a> ·
+    <a href="agent/langgraph-primer.md"><code>agent/langgraph-primer.md</code></a> ·
     <b>Build:</b> <code>hiver/agent/graph.py</code> + <code>tools.py</code>
   </div>
   <ul class="concepts">
@@ -478,8 +519,8 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
     <li><a href="../concepts/14-data-leakage.md">14 Data leakage (golden holdout)</a></li>
     <li><a href="../concepts/15-baseline-thinking.md">15 Baseline thinking</a></li>
     <li><a href="../concepts/16-golden-set-and-sampling.md">16 Golden set &amp; sampling</a></li>
-    <li class="planned"><a href="../concepts/README.md">29 Embeddings &amp; vector search — planned</a></li>
-    <li class="planned"><a href="../concepts/README.md">30 REST APIs (FastAPI/uvicorn) — planned</a></li>
+    <li class="planned"><a href="../concepts/README.md">33 Cost &amp; latency accounting — planned</a></li>
+    <li class="planned"><a href="../concepts/README.md">29 Embeddings &amp; vector search — optional Phase 5 upgrade</a></li>
   </ul>
   <ul class="check">
     <li>Baseline A (trivial) + Baseline B (simple) run on eval_pool</li>
@@ -499,15 +540,16 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
   <ul class="concepts">
     <li><a href="../concepts/14-data-leakage.md">14 Data leakage</a></li>
     <li><a href="../concepts/16-golden-set-and-sampling.md">16 Golden set &amp; sampling</a></li>
-    <li class="planned"><a href="../concepts/README.md">17 Precision/recall/F1 — planned</a></li>
     <li class="planned"><a href="../concepts/README.md">18 LLM-as-judge — planned</a></li>
     <li class="planned"><a href="../concepts/README.md">19 BLEU &amp; ROUGE — planned</a></li>
     <li class="planned"><a href="../concepts/README.md">20 Cohen's κ — planned</a></li>
+    <li class="planned"><a href="../concepts/README.md">32 Class imbalance &amp; macro-F1 — planned</a></li>
   </ul>
   <ul class="check">
     <li>150–250 hand labels, stratified; <code>eval/golden.csv</code> complete</li>
     <li>Metrics incl. <b>retrieval hit-rate / recall@k</b> (a RAG failure at retrieval otherwise hides in reply scores)</li>
     <li>Judge = different model/prompt/temperature than drafter; κ reported honestly</li>
+    <li>Label stability: 30 rows re-labelled blind → self-agreement reported</li>
     <li><code>eval/run.py</code> reproduces headline numbers in &lt;15 min; misleading-number note written</li>
   </ul>
 </div>
@@ -528,10 +570,11 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
     <li class="planned"><a href="../concepts/README.md">23 Memory &amp; thread state — planned</a></li>
     <li class="planned"><a href="../concepts/README.md">24 DAG orchestration (Airflow) — planned</a></li>
     <li class="planned"><a href="../concepts/README.md">25 Lineage &amp; DQ checks — planned</a></li>
+    <li class="planned"><a href="../concepts/README.md">29 Embeddings &amp; vector search — optional retrieval upgrade</a></li>
   </ul>
   <ul class="check">
     <li>Confidence-threshold router + PII redaction pre-LLM + LangSmith trace in Silver</li>
-    <li>Airflow DAG (or <code>make pipeline</code>) + Trino queries over Iceberg; compaction/snapshot expiry</li>
+    <li>Airflow DAG (or <code>./scripts/pipeline.sh</code>) + Trino queries over Iceberg; compaction/snapshot expiry</li>
     <li><code>journey/05-harden.md</code>: before/after failures, DAG screenshot, Trino results, honest "simulated" admission</li>
   </ul>
 </div>
@@ -555,8 +598,8 @@ phase starts</b> (course rule 4) — until then, read the section listed in the
 </div>
 
 <footer>
-  Weekly plan for the Hiver build · pace 1 h/day · follow the same status language as
-  <a href="../PROGRESS.md">PROGRESS.md</a> and <a href="ROADMAP.md">ROADMAP.md</a> ·
+  Weekly plan for the Hiver build · pace 1 h/day · <b>schedule only — no status here</b> ·
+  build checkboxes: <a href="ROADMAP.md">ROADMAP.md</a> · mirror: <a href="../PROGRESS.md">PROGRESS.md</a> ·
   courses: <a href="../COURSE.md">COURSE.md</a> · setup: <a href="../SETUP.md">SETUP.md</a> ·
   teaching layer: <a href="../concepts/README.md">concepts/README.md</a>
 </footer>

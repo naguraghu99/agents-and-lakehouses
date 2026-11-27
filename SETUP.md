@@ -152,6 +152,28 @@ Two one-shot containers (`rustfs-perms`, `rustfs-init`) exit `0` on startup — 
 
 ---
 
+## Track C — the Hiver build (agent + eval)
+
+The build has its own pinned environment and one-command entrypoints, so the 15-minute rule is
+enforced by tooling rather than prose. You need `uv` (Track A); the scripts are bash, so use
+Linux/macOS or WSL on Windows.
+
+```bash
+cd hiver
+cp .env.example .env        # fill in GROQ_API_KEY
+./scripts/setup.sh          # uv sync → .venv from pyproject.toml
+./scripts/check.sh          # ruff + byte-compile (same checks as CI)
+./scripts/up.sh             # start the lakehouse stack from ../lakehouse
+./scripts/data.sh           # prints how to fetch twcs.csv (never committed)
+./scripts/help.sh           # list every script
+```
+
+Phase-specific commands (`./scripts/pipeline.sh`, `./scripts/eval.sh`, `./scripts/repro.sh`)
+are stubs until the phase that creates their scripts — they fail loudly with a "not built yet"
+message rather than pretending to run.
+
+---
+
 ## Secrets, data, and credentials
 
 **Never commit these** (the `.gitignore` already excludes them — keep it that way):

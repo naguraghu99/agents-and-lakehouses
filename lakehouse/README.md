@@ -2,8 +2,8 @@
 
 A five-week, build-it-yourself course: turn a tiny local object store into a real lakehouse
 (RustFS + Spark + Iceberg + Trino), explaining each layer as you stand it up. It is one of
-the two course tracks (the other is the [separate Agentic AI course](https://github.com/naguraghu99/40_day_of_agentic_ai)), and its official status lives
-in [`PROGRESS.md`](../PROGRESS.md).
+the two course tracks (the other is the [separate Agentic AI course](https://github.com/naguraghu99/40_day_of_agentic_ai)), and each
+`week-N/README.md` owns its own status (mirrored in [`PROGRESS.md`](../PROGRESS.md)).
 
 The deeper idea: **weeks 2–5 are not held as separate exercises.** They are completed inside
 the Hiver build (`hiver/ROADMAP.md`) — weeks 2–3 inside Phase 2, weeks 3–4 inside Phase 5,
@@ -78,7 +78,7 @@ These are the exit checks each later week will be held to (the phases that own t
 
 ### Week 4 — Orchestration, querying & operations (Hiver Phase 5)
 
-- [ ] Airflow DAG (or `make pipeline`) runs ingest → silver → gold → eval
+- [ ] Airflow DAG (or `hiver/scripts/pipeline.sh`) runs ingest → silver → gold → eval
 - [ ] Trino ad-hoc queries over the Iceberg tables return correct results
 - [ ] Compaction + snapshot expiry run safely
 - [ ] DAG screenshot + Trino results pasted in `journey/05-harden.md`
@@ -88,6 +88,20 @@ These are the exit checks each later week will be held to (the phases that own t
 - [ ] DQ assertions on gold (nulls, dupes, referential integrity)
 - [ ] Lineage documented: which silver version → which golden label → which score
 - [ ] Catalog discovery: Iceberg metadata history inspected for auditability
+
+---
+
+## Extra curricula (optional depth)
+
+Two longer curriculum maps sit beside this course. They are **reference, not assignments** —
+use them when a week raises a "how do real teams do this?" question:
+
+- [`modern_data_engineering_mastery.html`](modern_data_engineering_mastery.html) — a broader
+  modern-data-engineering map.
+- [`workplace_data_platform_30_day_mastery_with_original_resources.html`](workplace_data_platform_30_day_mastery_with_original_resources.html)
+  — a 30-day data-platform plan with original resources.
+
+The governance/risk video tracker lives in [`../resources/`](../resources/README.md).
 
 ---
 

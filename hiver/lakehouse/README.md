@@ -17,6 +17,12 @@
 ## Parallel-labelling rule
 Export `gold/eval_pool.csv` as soon as Silver stabilizes (start of Phase 2), NOT in Phase 4. Hand-labelling 150–250 rows is the long pole of this project — labelling runs in parallel with Phase 3 agent work.
 
+**Fixed cadence:** ~40 rows/week from Week 3 through Week 7 (~3 min/row). Do not batch the
+whole set into Week 6 — that was the old plan's contradiction.
+
+Thread reconstruction is its own concept (31, written when this phase starts); the join
+`tweet_id` ↔ `response_tweet_id` is where most rows are won or lost.
+
 ## Holdout rule (eval integrity)
 The `tweet_id`s exported to `eval_pool.csv`/`eval/golden.csv` are excluded from the retrieval index the agent queries. Golden rows still stay in `gold/threads` for analysis, but `agent/tools.py` filters them out at index build.
 

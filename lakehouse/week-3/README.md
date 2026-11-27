@@ -20,6 +20,11 @@
 - Honesty required: streaming a *static* `twcs.csv` is a **simulated backlog** — the point is
   the mechanism (file-source → compact → snapshot expiry), not the data flow.
 
+## Where this lands
+
+**Hiver Phase 5** (`hiver/ROADMAP.md`, optional mastery) — the journal entry is
+`journey/05-harden.md`, including the honest "this is a mechanism demo" admission.
+
 ## Expected artifact
 
 - A file-source structured-streaming job with checkpointing that upserts into an Iceberg table

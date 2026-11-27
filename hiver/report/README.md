@@ -24,7 +24,7 @@ report/
 
 ## Exit criteria (Phase 6)
 - [ ] `report.md` complete — all 6 sections, real examples, every headline number has a "misleading" caveat
-- [ ] Root `README.md` run instructions reproduce eval headline numbers in <15 min
+- [ ] `./scripts/repro.sh` from a clean clone reproduces eval headline numbers in <15 min
 - [ ] Submission sent; retro written to `journey/06-retro.md`
 
 ## Rules

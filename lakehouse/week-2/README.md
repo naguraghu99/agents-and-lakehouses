@@ -19,6 +19,11 @@
 - Week 1 stack up (`podman-compose up -d` from `lakehouse/`), `concepts/09`–`11` read.
 - Hiver Phase 2 context: you are replacing the synthetic trades with a 1-brand tweet subset.
 
+## Where this lands
+
+**Hiver Phase 2** (`hiver/ROADMAP.md`) — this week *is* the build's Bronze→Silver→Gold pipeline
+(`hiver/lakehouse/`). Exit artifact: queryable Iceberg tables + `gold/eval_pool.csv`.
+
 ## Expected artifact
 
 - Iceberg tables in `s3a://warehouse/` (Bronze tweet subset, Silver threads, Gold

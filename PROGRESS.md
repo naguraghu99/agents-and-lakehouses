@@ -1,24 +1,25 @@
 # Progress
 
-One page that says exactly where this course is. `COURSE.md`, `hiver/ROADMAP.md`, and the
-per-directory READMEs all use the same status language as this file. **The journey logs
+One page that says exactly where this course is. It is a **mirror**: each item's owner is named
+at the bottom of this file, and the owners win if the two disagree. **The journey logs
 (`hiver/journey/`) are the evidence for everything ticked here** — a checkbox without a
 journal entry is a gap, not progress.
 
 ## One-line status
 
-> Course shell complete. Agentic AI days -3 → 11 done, day 7+ pulled in. Lakehouse
-> week 1 done (synthetic); weeks 2–5 happen inside the Hiver build. Hiver build: framing
-> started, Phase 0 exit items still open.
+> Course shell complete. Agentic AI modules 0–11 synced (module 6 is a planned gap, taught
+> locally). Lakehouse week 1 done (synthetic); weeks 2–5 happen inside the Hiver build.
+> **Hiver build: not started** — no pipeline/agent/eval code; Phase 0 exit items open and
+> `journey/00-start-here.md` + `journey/01-problem-framing.md` are blank.
 
 ## At a glance
 
 | Area | Completed | In progress | Next |
 |---|---|---|---|
-| Agentic AI | Python basics → custom tools, i.e. modules -3 → 11 (days -3 → 11) | RAG, async coding, data validation (days 7–9, pulled ahead) | LangGraph + agent loop (module 6) |
+| Agentic AI | Python basics → custom tools, i.e. modules 0 → 11 | RAG, async coding, data validation (days 7–9, pulled ahead) | LangGraph + agent loop (module 6 gap, primer written locally) |
 | Lakehouse | Week 1: RustFS + Spark + Iceberg medallion on synthetic trades | Weeks 2–5 (folded into Hiver Phases 2–5) | Week 2 → Phase 2 of the build |
-| Hiver build | Problem framing drafted; project plan, decisions, learning log open | Phase 1 problem framing | Phase 0 exit items → Phase 2 lakehouse ingest |
-| Concepts layer | 01–16 written | infra 26–30 + eval concepts 17–25 planned | write each when its phase starts |
+| Hiver build | Repo shell only — no pipeline/agent/eval code; decisions + learning log started | Phase 0 exit items | Phase 1 problem framing |
+| Concepts layer | 01–16 + 26 written | 17–25 and 27–33 planned | write each when its phase starts |
 
 ---
 
@@ -32,7 +33,7 @@ journal entry is a gap, not progress.
 | 3. LLM and terminology | done |
 | 4. Prompt engineering | done |
 | 5. Tool calling | done |
-| 6. LangGraph / agent loop *(planned gap — see ROADMAP Phase 3)* | planned |
+| 6. LangGraph / agent loop *(planned gap — taught locally in `hiver/agent/langgraph-primer.md`)* | planned |
 | 7. Simple RAG | pulled in ahead of schedule (needed for the build) |
 | 8. Async coding | pulled in ahead of schedule |
 | 9. Data validation | pulled in ahead of schedule |
@@ -69,7 +70,7 @@ that is what `COURSE.md` calls "both skill sets, one problem".
 
 Do these in order; a phase's checkboxes are its definition of done.
 
-- [x] Phase 0A/0B — orientation + foundations set up (Python, Groq, RustFS/Spark/Iceberg installed)
+- [x] Phase 0 **setup** — Python, Groq, RustFS/Spark/Iceberg installed (installation only, not the exit)
 - [ ] **Phase 0 exit items** — 0B: re-run Week 1 pipeline · 0A: re-run `tool_calling.py` · then fill `journey/00-start-here.md` *(this gates Phase 1)*
 - [ ] Phase 1 — problem framing (brand, intents, "good")
 - [ ] Phase 2 — lakehouse ingest: Bronze → Silver → Gold + eval_pool holdout
@@ -84,11 +85,12 @@ Do these in order; a phase's checkboxes are its definition of done.
 
 The authoritative index + status lives in `concepts/README.md`. Summary:
 
-- **Done (01–16):** LLM → tokens → sampling → prompting → CoT → frameworks → agent loop →
+- **Done (01–16, 26):** LLM → tokens → sampling → prompting → CoT → frameworks → agent loop →
   tool calling → medallion → append-only → parquet/iceberg → RAG → grounding → data leakage →
-  baseline thinking → golden set.
-- **Planned:** 17–25 (eval + hardening) and infra 26–30 (containers, object store, Spark vs
-  pandas, embeddings, REST).
+  baseline thinking → golden set → containers.
+- **Planned (17–25, 27–33):** eval + hardening (17–25), object store / Spark / embeddings /
+  REST (27–30), and the review appendices: thread reconstruction (31), class imbalance (32),
+  cost & latency (33).
 
 The rule (from `concepts/README.md`): a concept is written **when the phase that uses it
 starts** — nothing goes stale, nothing is ghost-written ahead of the build.
@@ -97,8 +99,15 @@ starts** — nothing goes stale, nothing is ghost-written ahead of the build.
 
 ## How to update this file
 
-When any checkbox above flips, update it **here and in the place that owns the item**
-(`hiver/ROADMAP.md` owns build phases; `concepts/README.md` owns concept status; each
-module/week README owns its own status). If the lists above disagree with those owners, the
-owners win — fix this file. The CI workflow in `.github/workflows/validate.yml` re-checks
-the repo structure automatically.
+**This file is a mirror, not an owner.** Each item has exactly one owning file:
+
+| Item | Owner |
+|---|---|
+| Build phases + exit checkboxes | `hiver/ROADMAP.md` |
+| Concept status | `concepts/README.md` |
+| Lakehouse week status | `lakehouse/week-N/README.md` |
+| Agentic module status | the [40-day fork](https://github.com/naguraghu99/40_day_of_agentic_ai) |
+
+When a checkbox flips, update the **owner first**, then this mirror. If the lists disagree,
+the owner wins. `COURSE.md` and `hiver/weekly-plan.html` carry no status at all.
+The CI workflow in `.github/workflows/validate.yml` re-checks the repo structure automatically.

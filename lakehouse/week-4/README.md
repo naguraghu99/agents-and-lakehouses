@@ -19,16 +19,21 @@
 - Week 3 done (a stable, streaming-ready Iceberg table to orchestrate).
 - No Airflow experience needed — the DAG is small (ingest → silver → gold → eval).
 
+## Where this lands
+
+**Hiver Phase 5** (`hiver/ROADMAP.md`, optional mastery) — orchestration + Trino evidence goes
+into `journey/05-harden.md`. `hiver/scripts/pipeline.sh` is the no-Airflow fallback.
+
 ## Expected artifact
 
-- An Airflow DAG (or `make pipeline`) that runs the ingest→silver→gold→eval chain on demand,
+- An Airflow DAG (or `hiver/scripts/pipeline.sh`) that runs the ingest→silver→gold→eval chain on demand,
   plus Trino queries over the Iceberg tables and a maintenance job.
 
 ## How to run
 
 ```bash
 # after the orchestrator is up (see SETUP.md / week-1 stack)
-make pipeline       # or the Airflow DAG triggered via its web UI
+hiver/scripts/pipeline.sh   # or the Airflow DAG triggered via its web UI
 trino --execute "SELECT count(*) FROM iceberg.gold.threads"
 ```
 

@@ -59,7 +59,7 @@ Rules the writer follows (self-enforced, logged in `hiver/journey/learning-log.m
 | 14 | Data leakage (and the golden holdout) | 3/4 | done |
 | 15 | Baseline thinking (trivial vs simple) | 3 | done |
 | 16 | Golden set and sampling | 2/4 | done |
-| 17 | Precision, recall, F1 | 4 | planned |
+| 17 | Precision, recall, F1 | 1/4 | planned |
 | 18 | LLM-as-judge | 4 | planned |
 | 19 | BLEU and ROUGE | 4 | planned |
 | 20 | Cohen's kappa (judge-vs-human agreement) | 4 | planned |
@@ -68,22 +68,35 @@ Rules the writer follows (self-enforced, logged in `hiver/journey/learning-log.m
 | 23 | Memory and thread state | 5 | planned |
 | 24 | DAG orchestration (Airflow) | 5 | planned |
 | 25 | Lineage and data quality (DQ) checks | 4/5 | planned |
-| 26 | Containers for local data infra (podman, RustFS) | 0 | planned |
+| 26 | Containers for local data infra (podman, RustFS) | 0 | done |
 | 27 | Object stores and blob paths (`s3a://`) | 2 | planned |
 | 28 | Spark vs pandas: distributed data at scale | 2 | planned |
-| 29 | Embeddings and vector search | 3 | planned |
-| 30 | REST APIs and web servers (FastAPI/uvicorn) | 3 | planned |
+| 29 | Embeddings and vector search *(optional upgrade — v0 retrieval is lexical)* | 5 | planned |
+| 30 | REST APIs and web servers (FastAPI/uvicorn) *(not required by the deliverable)* | 5 | optional |
+| 31 | Thread reconstruction (joining tweets into conversations) | 2 | planned |
+| 32 | Class imbalance and macro-F1 | 4 | planned |
+| 33 | Cost and latency accounting | 3 | planned |
 
 Numbering note: `01–25` are the learning ladder (model → build → eval → harden).
 `26–30` are standalone *infrastructure* concepts — no prerequisites, met during the build
-days of Phases 0, 2 and 3, so they sit at the end rather than in the middle of the ladder.
-Same rule applies: written when the phase that uses them starts.
+days of Phases 0, 2, 3 and 5, so they sit at the end rather than in the middle of the ladder.
+`31–33` are appendices added after the first syllabus review, each linked from the phase that
+needs it. Two deliberate ordering exceptions: **08 (tool calling) is met in Phase 0 before 07
+(the full agent loop, Phase 3)**, and the appendices sit outside the ladder. Everything else is
+numbered in teaching order. Same rule applies throughout: written when the phase that uses them
+starts.
+
+**Retrieval decision (Phase 3):** v0 retrieval is **lexical (BM25/TF-IDF) over Gold threads** —
+deterministic, no model download, and keeps the clean-clone repro under 15 minutes. Embeddings
+(29) are an optional Phase 5 upgrade, not a Phase 3 dependency. Recorded in
+`hiver/journey/decisions.md`.
 
 Status definitions:
 
 - `done` — fully written and linked; if you spot a gap in one, log it in
   `hiver/journey/learning-log.md`.
 - `planned` — on the syllabus, will be written when its phase starts (rule 4 above).
+- `optional` — not required by the Hiver deliverable; read it only if you take the mastery path.
 
 ---
 

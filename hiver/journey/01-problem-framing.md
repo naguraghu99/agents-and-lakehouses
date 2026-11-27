@@ -2,6 +2,8 @@
 
 Goal: answer "what is good for this brand?" before writing pipeline code.
 Concepts: intent taxonomy, task decomposition, scoping (what NOT to build).
+Read first: concept 17 (precision/recall/F1) — you cannot set "escalation recall ≥ Y" without it.
+Gated by Phase 0: `journey/00-start-here.md` must be filled before this file.
 
 ## Tasks
 1. Download Kaggle `thoughtvector/customer-support-on-twitter` → `twcs.csv`. Do NOT load full file into memory. Profile a 1% sample with pandas:

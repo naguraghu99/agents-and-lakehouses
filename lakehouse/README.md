@@ -91,17 +91,17 @@ These are the exit checks each later week will be held to (the phases that own t
 
 ---
 
-## Extra curricula (optional depth)
+## Extra curriculum (optional depth)
 
-Two longer curriculum maps sit beside this course. They are **reference, not assignments** —
-use them when a week raises a "how do real teams do this?" question:
+One longer curriculum map sits beside this course. It is **reference, not an assignment** —
+use it when a week raises a "how do real teams do this?" question:
 
 - [`modern_data_engineering_mastery.html`](modern_data_engineering_mastery.html) — a broader
-  modern-data-engineering map.
-- [`workplace_data_platform_30_day_mastery_with_original_resources.html`](workplace_data_platform_30_day_mastery_with_original_resources.html)
-  — a 30-day data-platform plan with original resources.
+  30-day modern-data-engineering map built around one real lakehouse.
 
-The governance/risk video tracker lives in [`../resources/`](../resources/README.md).
+The other reference maps live in [`../resources/`](../resources/README.md): a workplace-stack
+30-day plan (Ozone/NiFi/Spark-on-K8s) and a risk & governance video tracker. They are kept
+out of `lakehouse/` because they target a different stack or a different subject.
 
 ---
 

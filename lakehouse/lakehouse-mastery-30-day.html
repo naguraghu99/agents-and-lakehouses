@@ -1,0 +1,370 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>30-Day Lakehouse Mastery — Core + Workplace Tracks</title><meta name="theme-color" content="#0b1220"><style>
+:root{color-scheme:dark;--bg:#0b1220;--card:#111827;--elev:#17243a;--border:#263244;--text:#e5e7eb;--muted:#94a3b8;--brand:#38bdf8;--link:#60a5fa;--ok:#34d399;--tag:#a78bfa;--wp:#fbbf24}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{position:sticky;top:0;z-index:10;background:#0b1220ee;backdrop-filter:blur(10px);padding:18px 5%;border-bottom:1px solid var(--border)}
+.header-title{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:1.45rem;margin:0}.stats-badge{border:1px solid var(--border);padding:7px 12px;border-radius:999px;color:var(--muted);font-size:.85rem;white-space:nowrap}
+.progress-container{height:5px;background:#1f2937;border-radius:10px;margin:14px 0}.progress-bar{height:100%;width:0;background:var(--ok);border-radius:10px;transition:.2s}
+.filter-tabs{display:flex;gap:7px;flex-wrap:wrap}.filter-tabs button{background:transparent;color:var(--muted);border:1px solid var(--border);border-radius:7px;padding:7px 10px;cursor:pointer;font:inherit;font-size:.85rem}.filter-tabs button:hover{background:var(--elev);color:var(--text)}.filter-tabs button.active{color:#fff;border-color:var(--link);background:var(--elev)}
+main{max-width:1100px;margin:24px auto;padding:0 18px}
+.hero,.day-card{background:var(--card);border:1px solid var(--border);border-radius:12px}
+.hero{padding:22px;margin-bottom:16px}.hero h2{margin:0 0 8px;color:var(--ok);font-size:1.15rem}.hero p{color:var(--muted);margin:8px 0}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.meta span{border:1px solid var(--border);padding:6px 9px;border-radius:7px;color:var(--muted);font-size:.8rem}
+.stack-map{width:100%;border-collapse:collapse;margin-top:18px;font-size:.85rem}.stack-map th,.stack-map td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--border);vertical-align:top}.stack-map th{color:var(--text);font-weight:700}.stack-map td{color:var(--muted)}.stack-map tr:last-child td{border-bottom:none}
+.legend{font-size:.85rem;color:var(--muted);margin-top:14px}.legend b{color:var(--wp)}
+.day-card{margin:10px 0;overflow:hidden}.day-card.completed{border-color:#166534}
+.day-header{padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}.day-header-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.day-title{font-weight:650}.week-tag{font-size:.72rem;color:var(--tag);border:1px solid var(--border);padding:4px 7px;border-radius:5px}.wp-tag{font-size:.72rem;color:var(--wp);border:1px solid #4a3b12;background:#2a220c;padding:4px 7px;border-radius:5px}
+.day-body{padding:0 18px 18px;border-top:1px solid var(--border)}.section-title{font-weight:700;margin:16px 0 7px;font-size:.92rem}.detail{color:var(--muted);margin:0 0 8px}
+.resource-list{margin:7px 0;padding-left:20px}.resource-list li{margin:6px 0}.resource-list a{color:var(--link);font-weight:600;text-decoration:underline}.resource-list a:hover{color:#fff}
+code{background:var(--elev);padding:1px 5px;border-radius:4px;font-size:.85em}
+.quiz{background:var(--elev);border:1px solid var(--border);border-radius:8px;padding:12px 14px;margin-top:14px}.quiz p{margin:0 0 6px}.quiz ol{margin:0;padding-left:22px;color:var(--muted)}.quiz li{margin:3px 0}.quiz details{margin-top:8px}.quiz summary{cursor:pointer;color:var(--ok);font-weight:700}.quiz .hint{color:var(--tag);font-size:.88rem}
+.checkbox-custom{width:18px;height:18px;accent-color:var(--ok);cursor:pointer}.hidden{display:none!important}
+footer{max-width:1100px;margin:20px auto 40px;padding:0 18px;color:var(--muted);font-size:.85rem}
+</style></head><body>
+<header><div class="header-title"><h1>30-Day Lakehouse Mastery</h1><div class="stats-badge" id="stats">0 / 30 Days Done (0%)</div></div>
+<div class="progress-container"><div class="progress-bar" id="progress-bar"></div></div>
+<div class="filter-tabs"><button class="active" data-filter="all">All Days</button><button data-filter="w1">Week 1</button><button data-filter="w2">Week 2</button><button data-filter="w3">Week 3</button><button data-filter="w4">Week 4</button><button data-filter="w5">Week 5</button><button data-filter="workplace">🏢 Workplace track</button><button data-filter="pending">Pending</button><button data-filter="completed">Completed</button></div></header>
+<main>
+<section class="hero">
+<h2>One spine, two stacks: concept-first depth with a workplace overlay</h2>
+<p>This is the merged successor to two older 30-day plans: a <b>concept-first modern data engineering map</b> and a <b>stack-first workplace plan</b> built around Ozone, NiFi/CDF, Spark on Kubernetes, the Iceberg REST catalog, CDW materialized views and PII tagging. Every day now has one primary deep resource, one secondary resource, hands-on work and a check-yourself question.</p>
+<p><b>Core path:</b> all 30 days. <b>Workplace track:</b> the days tagged 🏢 add the workplace-specific angle — filter for them if that is your stack, or skip them if it is not. Nothing appears twice as a separate day.</p>
+<div class="meta"><span>⏱ 60 min weekdays</span><span>🗄 Parquet + object storage</span><span>⚡ Spark / PySpark</span><span>🧊 Iceberg + REST catalog</span><span>📨 Kafka / streaming</span><span>🔄 Airflow</span><span>🔎 Trino</span><span>🛡 PII + lineage</span></div>
+<table class="stack-map"><thead><tr><th>Layer</th><th>Local course stack</th><th>Workplace stack</th><th>Days</th></tr></thead><tbody><tr><td>Storage</td><td>RustFS / MinIO (S3 API)</td><td>Apache Ozone via S3A gateway</td><td>3</td></tr><tr><td>Ingestion</td><td>local ingest scripts / Kafka</td><td>NiFi fed by CDF, with quarantine</td><td>15</td></tr><tr><td>Compute</td><td>local Spark</td><td>Spark on Kubernetes</td><td>4–7</td></tr><tr><td>Table format</td><td>Iceberg (+ Delta comparison)</td><td>Iceberg</td><td>8–14</td></tr><tr><td>Catalog</td><td>Iceberg REST catalog</td><td>Iceberg REST catalog</td><td>13</td></tr><tr><td>Serving</td><td>Trino</td><td>CDW materialized views + Trino</td><td>23, 27</td></tr><tr><td>Governance</td><td>quality checks + OpenLineage</td><td>PII profiling + auto-tagging</td><td>24–26</td></tr><tr><td>Orchestration</td><td>Airflow</td><td>Airflow</td><td>20–22</td></tr></tbody></table>
+<p class="legend"><b>🏢 Workplace track</b> marks the days where the two curricula differed most; those notes are optional if you are following the local stack only. Progress is saved in this browser under a single key (<code>lakehouse_mastery_v1</code>).</p>
+</section>
+<div id="days-container">
+<article class="day-card" data-week="w1" data-day="1" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="1"><span class="day-title">Day 1: Lakehouse Architecture &amp; the Medallion Layers</span></div><div><span class="week-tag">W1</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Why lakehouses separate storage, table metadata and compute; how Bronze → Silver → Gold turns raw events into trustworthy products. Compare the local RustFS/MinIO + Iceberg layout with a workplace Ozone + Iceberg layout.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=data+lakehouse+architecture+deep+dive+data+engineering" target="_blank" rel="noopener noreferrer">Data Lakehouse architecture deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" target="_blank" rel="noopener noreferrer">Data Engineering Zoomcamp</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Draw both architectures and label where ACID, schema and partition metadata actually live.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Where does a lakehouse enforce ACID semantics?</p><ol><li>A. In the object store</li><li>B. In the table-format metadata layer plus catalog commit protocol</li><li>C. In the SQL client</li><li>D. In the ingestion tool</li></ol><details><summary>Show answer</summary><p><b>B. In the table-format metadata layer plus catalog commit protocol</b></p><p class="hint">Hint: Object storage is append-only; the table format owns commits.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w1" data-day="2" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="2"><span class="day-title">Day 2: Parquet Physical Layout, Encodings &amp; Performance</span></div><div><span class="week-tag">W1</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Row groups, column chunks, pages, footer statistics; dictionary / RLE / delta encoding, compression, row-group sizing and the small-file problem. This is the physical format every later layer depends on.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Apache+Parquet+deep+dive+columnar+storage+row+groups+encoding" target="_blank" rel="noopener noreferrer">Apache Parquet deep dive: row groups &amp; encodings</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://parquet.apache.org/docs/concepts/" target="_blank" rel="noopener noreferrer">Apache Parquet Concepts (official)</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> <a href="https://parquet.apache.org/docs/file-format/data-pages/encodings/" target="_blank" rel="noopener noreferrer">Parquet Encodings Spec</a> — dictionary/RLE/delta and row-group sizing decide how fast Ozone-backed scans are.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Write one dataset with three row-group sizes; compare file size, footer stats and scan time.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What is the usual unit of parallelism when Spark reads a Parquet file?</p><ol><li>A. Row group or split</li><li>B. Column chunk</li><li>C. Page</li><li>D. Footer</li></ol><details><summary>Show answer</summary><p><b>A. Row group or split</b></p><p class="hint">Hint: Spark schedules tasks per row group / input split.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w1" data-day="3" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="3"><span class="day-title">Day 3: Object Storage &amp; Data Layout</span></div><div><span class="week-tag">W1</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">S3-compatible object storage, prefix design, partition layouts and small files. Add the Ozone model: OM, SCM, DataNodes, containers, volumes, buckets and keys, with an S3 gateway for Spark and Hadoop.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=MinIO+object+storage+data+lake+deep+dive" target="_blank" rel="noopener noreferrer">MinIO / object storage data lake deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://ozone.apache.org/docs/next/core-concepts/architecture/" target="_blank" rel="noopener noreferrer">Apache Ozone Architecture Guide</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> OM owns the namespace, SCM manages containers and DataNodes store blocks. Clients reach it through the S3A gateway. <a href="https://ozone.apache.org/docs/next/" target="_blank" rel="noopener noreferrer">Ozone documentation</a></p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Create bronze/silver/gold prefixes; compare flat vs date-partitioned layouts; map them to an Ozone volume and buckets.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Which Ozone service manages bucket namespaces and metadata?</p><ol><li>A. SCM</li><li>B. OM (Object Manager)</li><li>C. DataNode</li><li>D. Recon</li></ol><details><summary>Show answer</summary><p><b>B. OM (Object Manager)</b></p><p class="hint">Hint: OM is the metadata/namespace layer, analogous to a filesystem namespace.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w1" data-day="4" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="4"><span class="day-title">Day 4: PySpark Fundamentals</span></div><div><span class="week-tag">W1</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">DataFrames, Spark SQL, transformations, actions, lazy evaluation and explain(). This is the working vocabulary for every hands-on day that follows.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=PySpark+full+course+deep+dive+DataFrames+Spark" target="_blank" rel="noopener noreferrer">PySpark full course: DataFrames and Spark fundamentals</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://rockthejvm.com/courses/apache-spark-essentials-with-scala" target="_blank" rel="noopener noreferrer">Rock the JVM — Spark Essentials</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> write a PySpark job that reads raw data through an S3A endpoint (Ozone in the workplace) and writes cleaned Parquet to Silver. Start with <a href="https://spark.apache.org/docs/latest/running-on-kubernetes.html" target="_blank" rel="noopener noreferrer">Spark on Kubernetes docs</a> in mind — the same code later runs as pods.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Build a notebook: read → filter → aggregate → write; inspect explain() for the plan.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Which Spark operation triggers actual execution of the DAG?</p><ol><li>A. select()</li><li>B. filter()</li><li>C. count()</li><li>D. groupBy()</li></ol><details><summary>Show answer</summary><p><b>C. count()</b></p><p class="hint">Hint: count() is an action; the others are lazy transformations.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w1" data-day="5" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="5"><span class="day-title">Day 5: Spark Architecture &amp; Execution Internals</span></div><div><span class="week-tag">W1</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Driver, executors, stages, tasks, DAGs and shuffle; reading the Spark UI to find where time and bytes actually go.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Apache+Spark+architecture+internals+driver+executor+stage+task+deep+dive" target="_blank" rel="noopener noreferrer">Spark architecture &amp; internals deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Spark+architecture+performance+tuning+Spark+UI" target="_blank" rel="noopener noreferrer">Spark UI / performance deep dive</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> trace a shuffle-heavy job in the Spark UI; on the workplace stack those stages run as Kubernetes pods (Day 7).</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Run a join plus aggregation; trace job → stage → task and mark the shuffle boundary.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What triggers a new stage boundary in Spark?</p><ol><li>A. A narrow transformation</li><li>B. A wide transformation requiring a shuffle</li><li>C. Calling cache()</li><li>D. The Catalyst optimizer</li></ol><details><summary>Show answer</summary><p><b>B. A wide transformation requiring a shuffle</b></p><p class="hint">Hint: Shuffles exchange data across nodes, so stages split at them.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w1" data-day="6" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="6"><span class="day-title">Day 6: Spark Joins, Skew, AQE &amp; Performance</span></div><div><span class="week-tag">W1</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Broadcast vs sort-merge joins, skew, partitioning, Catalyst, predicate pushdown, partition pruning and Adaptive Query Execution.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://rockthejvm.com/courses/apache-spark-optimization-with-scala" target="_blank" rel="noopener noreferrer">Rock the JVM — Spark Optimization</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.oreilly.com/library/view/high-performance-spark/9781491943199/" target="_blank" rel="noopener noreferrer">High Performance Spark (O’Reilly)</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> <a href="https://iceberg.apache.org/docs/latest/spark-configuration/" target="_blank" rel="noopener noreferrer">Iceberg Spark configuration</a> controls catalog and extension settings that change how plans are pushed down.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Create skewed data; compare join strategies; enable AQE and record runtime and shuffle bytes.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — How does AQE handle a skewed join?</p><ol><li>A. It drops the skewed keys</li><li>B. It splits skewed partitions into smaller sub-tasks</li><li>C. It converts every join to a broadcast join</li><li>D. It disables shuffle</li></ol><details><summary>Show answer</summary><p><b>B. It splits skewed partitions into smaller sub-tasks</b></p><p class="hint">Hint: AQE detects oversized partitions and splits them at runtime.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w1" data-day="7" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="7"><span class="day-title">Day 7: Spark on Kubernetes</span></div><div><span class="week-tag">W1</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Driver and executor pods, container images, spark-submit cluster mode, resource requests/limits, memory overhead, pod decommissioning, log aggregation and failure recovery.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://spark.apache.org/docs/latest/running-on-kubernetes.html" target="_blank" rel="noopener noreferrer">Spark on Kubernetes Guide (official)</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/talks/" target="_blank" rel="noopener noreferrer">Iceberg Summit — production and scaling talks</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> Spark compute is containerised. Point S3A at Ozone with <code>fs.s3a.endpoint</code> and set <code>spark.executor.memoryOverhead</code> to avoid OOMKilled executors. <a href="https://ozone.apache.org/docs/next/" target="_blank" rel="noopener noreferrer">Ozone documentation</a></p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Submit a job with spark-submit in cluster mode; simulate an executor OOM; tune memory overhead.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Which config controls off-heap overhead for containerised executors?</p><ol><li>A. spark.executor.memory</li><li>B. spark.executor.memoryOverhead</li><li>C. spark.memory.fraction</li><li>D. spark.driver.memory</li></ol><details><summary>Show answer</summary><p><b>B. spark.executor.memoryOverhead</b></p><p class="hint">Hint: Off-heap JVM usage lives in memoryOverhead, outside executor memory.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w2" data-day="8" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="8"><span class="day-title">Day 8: Iceberg Architecture &amp; Internals</span></div><div><span class="week-tag">W2</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Why table formats exist: metadata trees, manifests, manifest lists, snapshots, catalogs and data files. How Ozone (storage) and Iceberg (table semantics) stay decoupled.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/watch?v=X-xU6OZfZok" target="_blank" rel="noopener noreferrer">Apache Iceberg Deep Dive — architecture and catalogs</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://developer.confluent.io/courses/apache-iceberg/introduction/" target="_blank" rel="noopener noreferrer">Confluent — Apache Iceberg course</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> inspect metadata JSON in Ozone. Storage is deliberately dumb; ACID is enforced by Iceberg metadata plus the catalog commit protocol. <a href="https://iceberg.apache.org/docs/latest/evolution/" target="_blank" rel="noopener noreferrer">Iceberg table spec / evolution docs</a></p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Create an Iceberg table and map snapshot → manifest list → manifests → data files.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Which metadata object points to all manifests for a given snapshot?</p><ol><li>A. The data file itself</li><li>B. The snapshot’s manifest list</li><li>C. The Parquet footer</li><li>D. The volume metadata</li></ol><details><summary>Show answer</summary><p><b>B. The snapshot’s manifest list</b></p><p class="hint">Hint: Each snapshot references a manifest list holding manifest statistics.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w2" data-day="9" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="9"><span class="day-title">Day 9: Iceberg Writes, MERGE &amp; Idempotency</span></div><div><span class="week-tag">W2</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Atomic commits, optimistic concurrency control, MERGE INTO and idempotent lakehouse upserts — rerunning a batch must not duplicate business keys.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://developer.confluent.io/courses/apache-iceberg/introduction/" target="_blank" rel="noopener noreferrer">Confluent — Apache Iceberg deep course</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/docs/latest/spark-writes/" target="_blank" rel="noopener noreferrer">Iceberg Spark Writes Guide</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> run <code>MERGE INTO</code> through the REST catalog (Day 13) and prove a replayed batch is a no-op.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Implement an idempotent MERGE upsert; rerun the same batch; verify business-key uniqueness.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — How does Iceberg handle concurrent conflicting writes?</p><ol><li>A. It locks the table with ZooKeeper</li><li>B. It retries commits against the latest metadata version (OCC)</li><li>C. It fails permanently without retry</li><li>D. It blindly overwrites</li></ol><details><summary>Show answer</summary><p><b>B. It retries commits against the latest metadata version (OCC)</b></p><p class="hint">Hint: Optimistic concurrency validates the metadata version at commit time.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w2" data-day="10" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="10"><span class="day-title">Day 10: Iceberg Snapshots, Time Travel &amp; Rollback</span></div><div><span class="week-tag">W2</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Snapshot isolation, history, rollback and auditability: readers see a consistent table while writers commit new snapshots.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Apache+Iceberg+snapshots+time+travel+deep+dive" target="_blank" rel="noopener noreferrer">Apache Iceberg snapshots and time travel deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/talks/" target="_blank" rel="noopener noreferrer">Iceberg Summit talks</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Create several snapshots, time-travel to an earlier state and recover from a deliberately bad write.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What lets readers see a consistent table state while writers commit?</p><ol><li>A. Snapshot isolation</li><li>B. A longer JDBC connection</li><li>C. Disabling the catalog</li><li>D. Rewriting all data files</li></ol><details><summary>Show answer</summary><p><b>A. Snapshot isolation</b></p><p class="hint">Hint: Readers pin to one snapshot; new commits create new snapshots.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w2" data-day="11" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="11"><span class="day-title">Day 11: Iceberg Schema &amp; Partition Evolution</span></div><div><span class="week-tag">W2</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Safe add / rename / drop and type promotion via stable field IDs; hidden partitioning, transforms and evolving partition specs without rewriting data.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Apache+Iceberg+schema+evolution+deep+dive" target="_blank" rel="noopener noreferrer">Apache Iceberg schema evolution deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/docs/latest/evolution/" target="_blank" rel="noopener noreferrer">Iceberg evolution docs</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> <a href="https://iceberg.apache.org/docs/latest/evolution/" target="_blank" rel="noopener noreferrer">Iceberg evolution docs</a> — zero-copy renames and partition-spec updates on an active table.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Add and rename columns, evolve the partition spec, then test old/new readers and pruning before vs after.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What makes Iceberg schema evolution safe and instant?</p><ol><li>A. It rewrites all Parquet files</li><li>B. Stable column IDs in metadata instead of positional names</li><li>C. It alters the metastore DB schema</li><li>D. It forbids dropping columns</li></ol><details><summary>Show answer</summary><p><b>B. Stable column IDs in metadata instead of positional names</b></p><p class="hint">Hint: Field IDs survive renames and reordering.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w2" data-day="12" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="12"><span class="day-title">Day 12: Iceberg Maintenance &amp; Operations</span></div><div><span class="week-tag">W2</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Small files, compaction (rewriteDataFiles), snapshot expiration, orphan-file removal and how to schedule these as operational jobs.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/docs/latest/maintenance/" target="_blank" rel="noopener noreferrer">Iceberg Maintenance Procedures (official)</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://developer.confluent.io/courses/apache-iceberg/introduction/" target="_blank" rel="noopener noreferrer">Confluent — Apache Iceberg course</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> compaction and expiry become scheduled Airflow tasks in Day 22 — maintenance is part of the pipeline, not a manual chore.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Generate small files, compact them, expire snapshots and measure file count and bytes reclaimed.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Which procedure removes old snapshots and frees storage?</p><ol><li>A. system.rewrite_data_files()</li><li>B. system.expire_snapshots()</li><li>C. system.remove_orphan_files()</li><li>D. VACUUM</li></ol><details><summary>Show answer</summary><p><b>B. system.expire_snapshots()</b></p><p class="hint">Hint: Expiring snapshots is what makes old files eligible for deletion.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w2" data-day="13" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="13"><span class="day-title">Day 13: Iceberg REST Catalog</span></div><div><span class="week-tag">W2</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Why REST catalogs exist, the REST protocol spec, server implementations and multi-engine access from Spark, Trino and CDW. This is the control plane of the workplace stack.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/rest-catalog-spec/" target="_blank" rel="noopener noreferrer">Iceberg REST Catalog Spec (official)</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/docs/latest/spark-configuration/" target="_blank" rel="noopener noreferrer">Iceberg Spark Configuration (official)</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> the REST catalog is the shared source of truth — create a table in Spark, read it in Trino, expose it in CDW.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Point Spark and Trino at the same REST catalog; create a table in one engine and query it in the other.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What is the main advantage of a REST catalog over a Hive Metastore?</p><ol><li>A. It requires a relational database</li><li>B. A standard HTTP API decoupled from any specific metastore</li><li>C. It only works with Spark</li><li>D. It stores data files directly</li></ol><details><summary>Show answer</summary><p><b>B. A standard HTTP API decoupled from any specific metastore</b></p><p class="hint">Hint: Any engine implementing the spec can use any compliant catalog.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w2" data-day="14" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="14"><span class="day-title">Day 14: Delta Lake Internals &amp; Iceberg vs Delta</span></div><div><span class="week-tag">W2</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">The Delta transaction log, checkpoints and snapshots over Parquet; compare with Iceberg on metadata, schema evolution, partitioning and maintenance.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/watch?v=de-6a6Bfw6E" target="_blank" rel="noopener noreferrer">Deep Dive into Delta Lake — transaction log</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/talks/" target="_blank" rel="noopener noreferrer">Iceberg Summit talks</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Implement the same upsert and time-travel workflow in both formats; write a decision matrix.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Where does Delta Lake record its transaction history?</p><ol><li>A. In the Parquet footer</li><li>B. In _delta_log</li><li>C. In the Airflow metadata DB</li><li>D. In the S3 gateway</li></ol><details><summary>Show answer</summary><p><b>B. In _delta_log</b></p><p class="hint">Hint: Delta’s log is the source of truth for table state.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w3" data-day="15" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="15"><span class="day-title">Day 15: Ingestion with NiFi / CDF → Object Storage</span></div><div><span class="week-tag">W3</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">FlowFiles, processors, queues, relationships and controller services; backpressure, provenance, prioritisation, retries and failure routing. Design the ingestion boundary with quarantine so bad records never reach Spark.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://nifi.apache.org/nifi-docs/user-guide.html" target="_blank" rel="noopener noreferrer">Apache NiFi User Guide (official)</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Apache+NiFi+fundamentals+FlowFile+processors+backpressure" target="_blank" rel="noopener noreferrer">Apache NiFi fundamentals video</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> CDF → NiFi → Ozone is the real ingestion path. Malformed payloads are routed to quarantine; clean ones land in the lake.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Build GenerateFlowFile → PutFile; configure backpressure and a failure route to quarantine.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What represents the payload and its metadata in NiFi?</p><ol><li>A. Processor</li><li>B. FlowFile</li><li>C. Controller Service</li><li>D. Queue</li></ol><details><summary>Show answer</summary><p><b>B. FlowFile</b></p><p class="hint">Hint: A FlowFile is content bytes plus attributes.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w3" data-day="16" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="16"><span class="day-title">Day 16: Structured Streaming</span></div><div><span class="week-tag">W3</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Micro-batches, checkpoints, watermarks and late data; designing a query that can restart safely.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Spark+Structured+Streaming+deep+dive+watermark+checkpoint" target="_blank" rel="noopener noreferrer">Spark Structured Streaming deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://rockthejvm.com/courses/apache-spark-streaming-with-scala" target="_blank" rel="noopener noreferrer">Rock the JVM — Spark Streaming</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Stream events with checkpoints and watermarks; stop and restart the query safely.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What does a watermark primarily control?</p><ol><li>A. How long late data is tracked</li><li>B. How many executors start</li><li>C. The Parquet compression codec</li><li>D. The Airflow schedule</li></ol><details><summary>Show answer</summary><p><b>A. How long late data is tracked</b></p><p class="hint">Hint: Watermarks bound how late an event may be before it is ignored.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w3" data-day="17" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="17"><span class="day-title">Day 17: Streaming Upserts &amp; Replay</span></div><div><span class="week-tag">W3</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Using foreachBatch to combine streaming with batch MERGE, keeping writes idempotent and replays free of duplicate keys.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=Spark+Structured+Streaming+foreachBatch+MERGE+deep+dive" target="_blank" rel="noopener noreferrer">Spark Streaming + foreachBatch + MERGE deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://delta.io/learn/videos/" target="_blank" rel="noopener noreferrer">Delta Lake streaming deep dives</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Use foreachBatch + MERGE; replay the same micro-batch and prove no duplicate business keys appear.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Why is foreachBatch useful for lakehouse sinks?</p><ol><li>A. It runs arbitrary batch logic such as MERGE per micro-batch</li><li>B. It removes the need for checkpoints</li><li>C. It disables watermarks</li><li>D. It converts Parquet to CSV</li></ol><details><summary>Show answer</summary><p><b>A. It runs arbitrary batch logic such as MERGE per micro-batch</b></p><p class="hint">Hint: It bridges streaming micro-batches to batch-style table operations.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w3" data-day="18" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="18"><span class="day-title">Day 18: Kafka Fundamentals</span></div><div><span class="week-tag">W3</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Topics, partitions, consumer groups, offsets and replication — the log semantics behind event-driven ingestion.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.confluent.io/resources/kafka-summit-2020/apache-kafka-fundamentals-training/" target="_blank" rel="noopener noreferrer">Confluent — Apache Kafka Fundamentals</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://training.confluent.io/learn/courses/1073/confluent-apache-kafka-fundamentals-course-accreditation" target="_blank" rel="noopener noreferrer">Kafka Fundamentals course</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Run Kafka locally; inspect partitions, offsets and consumer group behaviour.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What bounds the parallelism of one consumer group?</p><ol><li>A. The number of partitions</li><li>B. The number of brokers</li><li>C. The JVM heap size</li><li>D. The schema registry</li></ol><details><summary>Show answer</summary><p><b>A. The number of partitions</b></p><p class="hint">Hint: At most one consumer per partition within a group.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w3" data-day="19" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="19"><span class="day-title">Day 19: Kafka Internals &amp; Reliability</span></div><div><span class="week-tag">W3</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Broker internals, replication, ISR, request processing, acknowledgements, consumer lag and the reliability trade-offs behind the settings.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.coursera.org/learn/apache-kafka-architecture-and-internals" target="_blank" rel="noopener noreferrer">Kafka Architecture and Internals course</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.coursera.org/specializations/complete-apache-kafka-course" target="_blank" rel="noopener noreferrer">Complete Apache Kafka specialization</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Change acks, replication and consumer settings; observe throughput, lag and reliability.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Which producer setting waits for all in-sync replicas to acknowledge?</p><ol><li>A. acks=0</li><li>B. acks=1</li><li>C. acks=all</li><li>D. enable.idempotence=false</li></ol><details><summary>Show answer</summary><p><b>C. acks=all</b></p><p class="hint">Hint: acks=all waits for the full ISR before acknowledging.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w3" data-day="20" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="20"><span class="day-title">Day 20: Airflow Fundamentals</span></div><div><span class="week-tag">W3</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">DAGs, operators, scheduling, dependencies, retries, backfills and idempotent task design.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/watch?v=iYQVhVYtO50" target="_blank" rel="noopener noreferrer">Airflow 3 full course</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.udemy.com/course/the-ultimate-hands-on-course-to-master-apache-airflow/" target="_blank" rel="noopener noreferrer">Marc Lamberti — Complete Hands-On Airflow</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> Airflow is the control plane that orchestrates ingestion, Spark-on-K8s jobs, maintenance and quality gates.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Build ingest → Spark transform → quality check as an Airflow DAG.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What makes a historical backfill safe?</p><ol><li>A. catchup=True with idempotent tasks</li><li>B. retries=0</li><li>C. schedule_interval=None</li><li>D. concurrency=1</li></ol><details><summary>Show answer</summary><p><b>A. catchup=True with idempotent tasks</b></p><p class="hint">Hint: Backfills replay old runs, so tasks must tolerate re-execution.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w3" data-day="21" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="21"><span class="day-title">Day 21: Airflow Production Patterns + Spark on K8s</span></div><div><span class="week-tag">W3</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Dynamic task mapping, sensors, retries, parameters and production DAG design; dispatching containerised Spark jobs from the orchestrator.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.astronomer.io/events/webinars/best-practices-for-dag-authoring-in-airflow-video/" target="_blank" rel="noopener noreferrer">Astronomer — DAG authoring best practices</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.udemy.com/course/the-ultimate-hands-on-course-to-master-apache-airflow/" target="_blank" rel="noopener noreferrer">Marc Lamberti — Complete Hands-On Airflow</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> <a href="https://spark.apache.org/docs/latest/running-on-kubernetes.html" target="_blank" rel="noopener noreferrer">Spark on Kubernetes docs</a> — use SparkSubmitOperator / KubernetesPodOperator so heavy compute stays off the Airflow workers.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Add retries, params and dynamic task mapping; dispatch one Spark job to Kubernetes from the DAG.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Why use SparkSubmitOperator instead of running Spark inside the Airflow worker?</p><ol><li>A. It offloads compute to the Kubernetes cluster</li><li>B. It removes Airflow connections</li><li>C. It makes Python faster</li><li>D. It eliminates network latency</li></ol><details><summary>Show answer</summary><p><b>A. It offloads compute to the Kubernetes cluster</b></p><p class="hint">Hint: Workers stay light while Spark scales out in pods.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w4" data-day="22" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="22"><span class="day-title">Day 22: Airflow + Lakehouse Operations</span></div><div><span class="week-tag">W4</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Using Airflow as the operational control plane: quality gates, compaction, snapshot expiry, failure handling and alerting around the full chain.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.astronomer.io/events/webinars/best-practices-for-running-airflow-at-scale-2025-video/" target="_blank" rel="noopener noreferrer">Astronomer — running Airflow at scale</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.astronomer.io/events/webinars/stopping-bad-data-before-it-breaks-your-airflow-pipelines-video/" target="_blank" rel="noopener noreferrer">Astronomer — stopping bad data before it breaks pipelines</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Build ingest → transform → quality → compact → expire snapshots with failure handling.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Why gate downstream tasks on a data-quality check?</p><ol><li>A. To make the DAG slower</li><li>B. To stop bad data propagating into Gold</li><li>C. To avoid using the catalog</li><li>D. To reduce partition count</li></ol><details><summary>Show answer</summary><p><b>B. To stop bad data propagating into Gold</b></p><p class="hint">Hint: Quality gates isolate bad data before it reaches consumers.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w4" data-day="23" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="23"><span class="day-title">Day 23: Trino Query Layer</span></div><div><span class="week-tag">W4</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Distributed SQL, connectors and why Trino complements Spark for interactive analytics; time travel with FOR SYSTEM_TIME AS OF.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/watch?v=4xYPUL7YHJU" target="_blank" rel="noopener noreferrer">Trino + Iceberg lakehouse workshop</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/watch?v=kU2OpgimIdg" target="_blank" rel="noopener noreferrer">Starburst — Trino + Iceberg</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> <a href="https://trino.io/docs/current/connector/iceberg.html" target="_blank" rel="noopener noreferrer">Trino Iceberg connector docs</a> — point Trino at the REST catalog, query snapshot history and serve BI alongside CDW.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Connect Trino to Iceberg; run the same analytical query in Trino and Spark and compare latency.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — How do you query an Iceberg table at a point in time in Trino?</p><ol><li>A. SELECT * FROM t TIMESTAMP '...'</li><li>B. SELECT * FROM t FOR SYSTEM_TIME AS OF timestamp '...'</li><li>C. SELECT * FROM t VERSION AS OF 123</li><li>D. SELECT * FROM t HISTORICAL '...'</li></ol><details><summary>Show answer</summary><p><b>B. SELECT * FROM t FOR SYSTEM_TIME AS OF timestamp '...'</b></p><p class="hint">Hint: Trino supports SQL-standard temporal table queries for Iceberg.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w4" data-day="24" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="24"><span class="day-title">Day 24: Data Quality &amp; Quarantine</span></div><div><span class="week-tag">W4</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Freshness, completeness, uniqueness, validity and range checks, plus a quarantine pattern for records that fail them.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.astronomer.io/events/webinars/stopping-bad-data-before-it-breaks-your-airflow-pipelines-video/" target="_blank" rel="noopener noreferrer">Astronomer — stopping bad data in production</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://docs.greatexpectations.io/" target="_blank" rel="noopener noreferrer">Great Expectations documentation</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Build null, uniqueness, freshness and valid-range checks with quarantine handling.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Which check detects stale data?</p><ol><li>A. Freshness</li><li>B. Uniqueness</li><li>C. Referential integrity</li><li>D. Encoding</li></ol><details><summary>Show answer</summary><p><b>A. Freshness</b></p><p class="hint">Hint: Freshness compares data timestamps with expected arrival time.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w4" data-day="25" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="25"><span class="day-title">Day 25: Lineage &amp; Observability</span></div><div><span class="week-tag">W4</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Dataset and column lineage, operational metadata and impact analysis; connecting NiFi provenance, Spark lineage and catalog audit trails.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://openlineage.io/" target="_blank" rel="noopener noreferrer">OpenLineage standard</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/talks/" target="_blank" rel="noopener noreferrer">Iceberg production talks</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> join NiFi provenance events with OpenLineage dataset lineage for end-to-end traceability from source to BI.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Capture source → table → column relationships and render a simple impact graph.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Why is lineage essential in an enterprise lakehouse?</p><ol><li>A. To audit flows, debug failures and satisfy compliance</li><li>B. To compress Parquet</li><li>C. To speed up shuffles</li><li>D. To replace the scheduler</li></ol><details><summary>Show answer</summary><p><b>A. To audit flows, debug failures and satisfy compliance</b></p><p class="hint">Hint: Lineage answers where data came from and how it was transformed.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w4" data-day="26" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="26"><span class="day-title">Day 26: PII Profiling &amp; Auto-Tagging</span></div><div><span class="week-tag">W4</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Discovering sensitive columns with regex patterns, tuning false positives, and persisting classification as Iceberg table properties or column documentation.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=PII+detection+data+classification+lakehouse+governance" target="_blank" rel="noopener noreferrer">Data governance &amp; PII classification deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://trino.io/docs/current/connector/iceberg.html" target="_blank" rel="noopener noreferrer">Trino Iceberg Connector docs</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> this is a workplace-specific governance step: scan columns for SSNs, emails and phone numbers, then apply security tags automatically.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Write a Spark profiling job over regex patterns; sync tags into Iceberg column comments and table properties.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — Where can column tags persist in an Iceberg table?</p><ol><li>A. Table properties / column documentation metadata</li><li>B. Temporary environment variables</li><li>C. Airflow logs only</li><li>D. Parquet compression codecs</li></ol><details><summary>Show answer</summary><p><b>A. Table properties / column documentation metadata</b></p><p class="hint">Hint: Iceberg metadata supports column comments and custom properties.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w4" data-day="27" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="27"><span class="day-title">Day 27: Gold Data Products &amp; Materialized Views</span></div><div><span class="week-tag">W4</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Workload-driven modeling and serving-layer design; CDW materialized views over Iceberg, refresh strategies and staleness handling.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://www.youtube.com/results?search_query=lakehouse+gold+layer+data+modeling+deep+dive" target="_blank" rel="noopener noreferrer">Lakehouse Gold layer &amp; data modeling deep dive</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/talks/" target="_blank" rel="noopener noreferrer">Iceberg Summit talks</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> CDW + Iceberg materialized views pre-aggregate for BI without rewriting base tables. Use full refresh when schema changes or state drifts; incremental otherwise.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Build Gold exposure, counterparty and daily aggregates; design one materialized view and its refresh DAG.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — When should you choose a full refresh for a materialized view?</p><ol><li>A. When schema changes or drift breaks incremental logic</li><li>B. Never</li><li>C. Every five minutes</li><li>D. When storage is unlimited</li></ol><details><summary>Show answer</summary><p><b>A. When schema changes or drift breaks incremental logic</b></p><p class="hint">Hint: Full refresh guarantees correctness when incremental state is unreliable.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w4" data-day="28" data-workplace="0">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="28"><span class="day-title">Day 28: Performance Engineering &amp; Benchmarking</span></div><div><span class="week-tag">W4</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">File sizing, partitioning, compaction, join strategy and query tuning — measured with a repeatable benchmark, not impressions.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://rockthejvm.com/courses/apache-spark-optimization-with-scala" target="_blank" rel="noopener noreferrer">Rock the JVM — Spark Optimization</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://www.oreilly.com/library/view/high-performance-spark/9781491943199/" target="_blank" rel="noopener noreferrer">High Performance Spark (O’Reilly)</a></li></ul>
+
+<div class="section-title">⚡ Hands-on</div><p class="detail">Create a repeatable benchmark; quantify the impact of file size, partitioning, compaction and join strategy.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What is the standard fix for small-file overhead?</p><ol><li>A. Compact / rewrite data files</li><li>B. Add more partitions</li><li>C. Disable the catalog</li><li>D. Use plain text files</li></ol><details><summary>Show answer</summary><p><b>A. Compact / rewrite data files</b></p><p class="hint">Hint: Compaction merges many small files into fewer, larger ones.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w5" data-day="29" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="29"><span class="day-title">Day 29: End-to-End Capstone</span></div><div><span class="week-tag">W5</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Integrate ingestion (NiFi/CDF or local ingest) → object storage → Spark/K8s → Iceberg REST → Airflow → quality → Trino into one pipeline; inject failures and recover.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://github.com/DataTalksClub/data-engineering-zoomcamp" target="_blank" rel="noopener noreferrer">Data Engineering Zoomcamp — end-to-end project approach</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/talks/" target="_blank" rel="noopener noreferrer">Iceberg Summit production talks</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> run the full workplace chain; inject corrupt data and verify both quarantine routing and atomic-commit recovery.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Run the full pipeline, inject failures, recover and collect benchmark and observability evidence.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What happens when a batch fails halfway through an Iceberg write?</p><ol><li>A. The table is permanently corrupted</li><li>B. Readers keep seeing the last valid snapshot</li><li>C. All raw files are deleted</li><li>D. Airflow pauses globally</li></ol><details><summary>Show answer</summary><p><b>B. Readers keep seeing the last valid snapshot</b></p><p class="hint">Hint: Atomic commits mean partial writes are never visible.</p></details></div>
+</div></article>
+<article class="day-card" data-week="w5" data-day="30" data-workplace="1">
+<div class="day-header"><div class="day-header-left"><input type="checkbox" class="checkbox-custom" data-check="30"><span class="day-title">Day 30: Architecture Review, ADRs &amp; Cloud Mapping</span></div><div><span class="week-tag">W5</span> <span class="wp-tag">🏢 Workplace</span></div></div>
+<div class="day-body">
+<div class="section-title">🎯 What to learn</div><p class="detail">Turn the implementation into architecture judgment: trade-offs, failure modes, benchmarks, Architecture Decision Records and a cloud target design.</p>
+<div class="section-title">🎓 Primary deep resource</div><ul class="resource-list"><li><a href="https://iceberg.apache.org/talks/" target="_blank" rel="noopener noreferrer">Iceberg Summit — architecture and production talks</a></li></ul>
+<div class="section-title">📚 Secondary resource</div><ul class="resource-list"><li><a href="https://learn.microsoft.com/en-us/training/paths/get-started-data-engineering/" target="_blank" rel="noopener noreferrer">Microsoft Learn — Azure Data Engineering path</a></li></ul>
+<p class="detail"><b>Workplace angle:</b> write ADRs comparing the local stack, the workplace stack and an Azure target. <a href="https://iceberg.apache.org/rest-catalog-spec/" target="_blank" rel="noopener noreferrer">REST catalog spec</a> is a useful reference for the control-plane decision.</p>
+<div class="section-title">⚡ Hands-on</div><p class="detail">Package the README, architecture diagram, benchmark report, Iceberg-vs-Delta decision record and ADRs.</p>
+<div class="quiz"><p><b>✅ Check yourself</b> — What is the primary purpose of an Architecture Decision Record?</p><ol><li>A. To capture a decision with its context and trade-offs</li><li>B. To replace code documentation</li><li>C. To track employee performance</li><li>D. To configure Spark executors</li></ol><details><summary>Show answer</summary><p><b>A. To capture a decision with its context and trade-offs</b></p><p class="hint">Hint: An ADR records why a choice was made, not just what was chosen.</p></details></div>
+</div></article>
+</div>
+</main>
+<footer>Merged reference curriculum for the <a href="README.md">lakehouse course</a>. The authoritative phase sequence for the Hiver build stays in <a href="../COURSE.md">COURSE.md</a>.</footer>
+<script>
+const KEY="lakehouse_mastery_v1";
+let done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]"));
+function save(){localStorage.setItem(KEY,JSON.stringify([...done]));}
+function update(){
+  document.querySelectorAll("[data-check]").forEach(c=>c.checked=done.has(+c.dataset.check));
+  document.querySelectorAll(".day-card").forEach(c=>c.classList.toggle("completed",done.has(+c.dataset.day)));
+  const p=Math.round(done.size/30*100);
+  document.getElementById("stats").textContent=`${done.size} / 30 Days Done (${p}%)`;
+  document.getElementById("progress-bar").style.width=p+"%";
+}
+document.addEventListener("change",e=>{
+  if(!e.target.matches("[data-check]"))return;
+  const n=+e.target.dataset.check;
+  done.has(n)?done.delete(n):done.add(n);
+  save();update();
+});
+document.querySelector(".filter-tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  document.querySelectorAll(".filter-tabs button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  const f=b.dataset.filter;
+  document.querySelectorAll(".day-card").forEach(c=>{
+    const n=+c.dataset.day,d=done.has(n);
+    const show=f==="all"||f===c.dataset.week||(f==="pending"&&!d)||(f==="completed"&&d)||(f==="workplace"&&c.dataset.workplace==="1");
+    c.classList.toggle("hidden",!show);
+  });
+});
+update();
+</script></body></html>

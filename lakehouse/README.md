@@ -93,15 +93,16 @@ These are the exit checks each later week will be held to (the phases that own t
 
 ## Extra curriculum (optional depth)
 
-One longer curriculum map sits beside this course. It is **reference, not an assignment** —
-use it when a week raises a "how do real teams do this?" question:
+[`lakehouse-mastery-30-day.html`](lakehouse-mastery-30-day.html) is the single 30-day reference
+map beside this course. It merges the older "modern data engineering" and "workplace data
+platform" plans into one spine: each day has a primary resource, a secondary resource, hands-on
+work and a check-yourself question. Days tagged 🏢 carry the workplace-stack angle (Ozone,
+NiFi/CDF, Spark on Kubernetes, Iceberg REST catalog, CDW materialized views, PII tagging) and can
+be filtered out.
 
-- [`modern_data_engineering_mastery.html`](modern_data_engineering_mastery.html) — a broader
-  30-day modern-data-engineering map built around one real lakehouse.
-
-The other reference maps live in [`../resources/`](../resources/README.md): a workplace-stack
-30-day plan (Ozone/NiFi/Spark-on-K8s) and a risk & governance video tracker. They are kept
-out of `lakehouse/` because they target a different stack or a different subject.
+It is **reference, not an assignment** — use it when a week raises a "how do real teams do this?"
+question. The other reference map, a risk & governance video tracker, lives in
+[`../resources/`](../resources/README.md).
 
 ---
 
